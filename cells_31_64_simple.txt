@@ -1,0 +1,1020 @@
+// Cell 31-64 단순 버전
+
+const createCell31 = () => { // 섬모상피세포 - 스카이블루 스파이크 볼 ⚡
+  const cell = new THREE.Group();
+
+  // 중심 공
+  const body = new THREE.Mesh(
+    new THREE.SphereGeometry(0.7, 24, 24),
+    new THREE.MeshPhongMaterial({
+      color: 0x66ccff,
+      shininess: 100,
+      emissive: 0x44aadd,
+      emissiveIntensity: 0.6
+    })
+  );
+  cell.add(body);
+
+  // 12개의 작은 섬모 (랜덤 분포)
+  for (let i = 0; i < 12; i++) {
+    const theta = Math.random() * Math.PI * 2;
+    const phi = Math.random() * Math.PI;
+
+    const cilium = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.05, 0.05, 0.6, 8),
+      new THREE.MeshPhongMaterial({
+        color: 0x88ddff,
+        shininess: 100,
+        emissive: 0x66bbdd,
+        emissiveIntensity: 0.5
+      })
+    );
+
+    const x = Math.sin(phi) * Math.cos(theta);
+    const y = Math.sin(phi) * Math.sin(theta);
+    const z = Math.cos(phi);
+
+    cilium.position.set(x * 1.0, y * 1.0, z * 1.0);
+
+    const up = new THREE.Vector3(0, 1, 0);
+    const target = new THREE.Vector3(x, y, z);
+    const quaternion = new THREE.Quaternion();
+    quaternion.setFromUnitVectors(up, target);
+    cilium.setRotationFromQuaternion(quaternion);
+
+    cell.add(cilium);
+  }
+
+  return cell;
+};
+
+const createCell32 = () => { // 분비세포 - 퍼플 베리 볼 🍇
+  const cell = new THREE.Group();
+
+  // 중심 공
+  const body = new THREE.Mesh(
+    new THREE.SphereGeometry(0.8, 24, 24),
+    new THREE.MeshPhongMaterial({
+      color: 0x9966ff,
+      shininess: 100,
+      emissive: 0x7744dd,
+      emissiveIntensity: 0.6
+    })
+  );
+  cell.add(body);
+
+  // 8개의 분비 소포 (작은 구슬들)
+  for (let i = 0; i < 8; i++) {
+    const theta = (i / 8) * Math.PI * 2;
+    const phi = Math.PI / 3;
+
+    const vesicle = new THREE.Mesh(
+      new THREE.SphereGeometry(0.2, 16, 16),
+      new THREE.MeshPhongMaterial({
+        color: 0xbb88ff,
+        shininess: 100,
+        emissive: 0x9966dd,
+        emissiveIntensity: 0.5
+      })
+    );
+
+    vesicle.position.set(
+      Math.sin(phi) * Math.cos(theta) * 1.1,
+      Math.sin(phi) * Math.sin(theta) * 1.1,
+      Math.cos(phi) * 1.1
+    );
+
+    cell.add(vesicle);
+  }
+
+  return cell;
+};
+
+const createCell33 = () => { // 점액세포 - 청록 큰 공 + 작은 공들 💧
+  const cell = new THREE.Group();
+
+  // 큰 중심 공
+  const body = new THREE.Mesh(
+    new THREE.SphereGeometry(1.0, 24, 24),
+    new THREE.MeshPhongMaterial({
+      color: 0x44ddcc,
+      shininess: 100,
+      emissive: 0x22bbaa,
+      emissiveIntensity: 0.6
+    })
+  );
+  cell.add(body);
+
+  // 4개의 작은 점액 방울
+  const positions = [
+    [0.7, 0.7, 0],
+    [-0.7, 0.7, 0],
+    [0, 0.7, 0.7],
+    [0, 0.7, -0.7]
+  ];
+
+  positions.forEach(pos => {
+    const droplet = new THREE.Mesh(
+      new THREE.SphereGeometry(0.3, 16, 16),
+      new THREE.MeshPhongMaterial({
+        color: 0x66eedd,
+        shininess: 100,
+        emissive: 0x44ccbb,
+        emissiveIntensity: 0.5
+      })
+    );
+    droplet.position.set(pos[0], pos[1], pos[2]);
+    cell.add(droplet);
+  });
+
+  return cell;
+};
+
+const createCell34 = () => { // 배상세포 - 로즈 컵 모양 🏆
+  const cell = new THREE.Group();
+
+  // 컵 몸통 (실린더)
+  const cup = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.6, 0.5, 1.2, 24),
+    new THREE.MeshPhongMaterial({
+      color: 0xff8899,
+      shininess: 100,
+      emissive: 0xff6677,
+      emissiveIntensity: 0.6
+    })
+  );
+  cell.add(cup);
+
+  // 컵 윗부분 (토러스)
+  const rim = new THREE.Mesh(
+    new THREE.TorusGeometry(0.6, 0.15, 16, 32),
+    new THREE.MeshPhongMaterial({
+      color: 0xffaaaa,
+      shininess: 100,
+      emissive: 0xff8888,
+      emissiveIntensity: 0.5
+    })
+  );
+  rim.position.y = 0.6;
+  cell.add(rim);
+
+  return cell;
+};
+
+const createCell35 = () => { // 간세포 - 브라운 육각기둥 🟤
+  const cell = new THREE.Group();
+
+  // 육각기둥
+  const hexPrism = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.9, 0.9, 1.2, 6),
+    new THREE.MeshPhongMaterial({
+      color: 0xbb7744,
+      shininess: 100,
+      emissive: 0x995533,
+      emissiveIntensity: 0.6
+    })
+  );
+  cell.add(hexPrism);
+
+  return cell;
+};
+
+const createCell36 = () => { // 췌장세포 - 옐로우 클러스터 🌼
+  const cell = new THREE.Group();
+
+  // 중심 공
+  const center = new THREE.Mesh(
+    new THREE.SphereGeometry(0.6, 24, 24),
+    new THREE.MeshPhongMaterial({
+      color: 0xffdd44,
+      shininess: 100,
+      emissive: 0xffbb22,
+      emissiveIntensity: 0.6
+    })
+  );
+  cell.add(center);
+
+  // 6개의 작은 공들 (육면체 배치)
+  const directions = [
+    [1, 0, 0], [-1, 0, 0],
+    [0, 1, 0], [0, -1, 0],
+    [0, 0, 1], [0, 0, -1]
+  ];
+
+  directions.forEach(dir => {
+    const sphere = new THREE.Mesh(
+      new THREE.SphereGeometry(0.35, 20, 20),
+      new THREE.MeshPhongMaterial({
+        color: 0xffee66,
+        shininess: 100,
+        emissive: 0xffcc44,
+        emissiveIntensity: 0.5
+      })
+    );
+    sphere.position.set(dir[0] * 0.9, dir[1] * 0.9, dir[2] * 0.9);
+    cell.add(sphere);
+  });
+
+  return cell;
+};
+
+const createCell37 = () => { // 신경교세포 - 퍼플 6-arm 별 ⭐
+  const cell = new THREE.Group();
+
+  // 중심
+  const center = new THREE.Mesh(
+    new THREE.SphereGeometry(0.5, 24, 24),
+    new THREE.MeshPhongMaterial({
+      color: 0xaa66ff,
+      shininess: 100,
+      emissive: 0x8844dd,
+      emissiveIntensity: 0.7
+    })
+  );
+  cell.add(center);
+
+  // 6개 팔
+  const directions = [
+    [1, 0, 0], [-1, 0, 0],
+    [0, 1, 0], [0, -1, 0],
+    [0, 0, 1], [0, 0, -1]
+  ];
+
+  directions.forEach(dir => {
+    const arm = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.15, 0.1, 1.0, 12),
+      new THREE.MeshPhongMaterial({
+        color: 0xcc88ff,
+        shininess: 100,
+        emissive: 0xaa66dd,
+        emissiveIntensity: 0.6
+      })
+    );
+
+    const armLength = 1.0;
+    const sphereRadius = 0.5;
+    const armCenter = sphereRadius + armLength / 2;
+
+    arm.position.set(
+      dir[0] * armCenter,
+      dir[1] * armCenter,
+      dir[2] * armCenter
+    );
+
+    const up = new THREE.Vector3(0, 1, 0);
+    const target = new THREE.Vector3(dir[0], dir[1], dir[2]);
+    const quaternion = new THREE.Quaternion();
+    quaternion.setFromUnitVectors(up, target);
+    arm.setRotationFromQuaternion(quaternion);
+
+    cell.add(arm);
+  });
+
+  return cell;
+};
+
+const createCell38 = () => { // 줄기세포 - 그린 심플 구체 🟢
+  const cell = new THREE.Group();
+
+  const body = new THREE.Mesh(
+    new THREE.SphereGeometry(0.9, 32, 32),
+    new THREE.MeshPhongMaterial({
+      color: 0x44ff44,
+      shininess: 100,
+      emissive: 0x22dd22,
+      emissiveIntensity: 0.7
+    })
+  );
+  cell.add(body);
+
+  return cell;
+};
+
+const createCell39 = () => { // 적혈구 - 레드 오목한 원반 🔴
+  const cell = new THREE.Group();
+
+  // 토러스 (도넛 모양)
+  const disc = new THREE.Mesh(
+    new THREE.TorusGeometry(0.8, 0.3, 16, 32),
+    new THREE.MeshPhongMaterial({
+      color: 0xff2222,
+      shininess: 100,
+      emissive: 0xdd0000,
+      emissiveIntensity: 0.6
+    })
+  );
+  disc.rotation.x = Math.PI / 2;
+  disc.scale.set(1, 1, 0.3);
+  cell.add(disc);
+
+  return cell;
+};
+
+const createCell40 = () => { // 백혈구 - 화이트 구체 ⚪
+  const cell = new THREE.Group();
+
+  const body = new THREE.Mesh(
+    new THREE.SphereGeometry(1.0, 32, 32),
+    new THREE.MeshPhongMaterial({
+      color: 0xffffff,
+      shininess: 100,
+      emissive: 0xeeeeee,
+      emissiveIntensity: 0.5
+    })
+  );
+  cell.add(body);
+
+  return cell;
+};
+
+const createCell41 = () => { // 혈소판 - 핑크 작은 타원 🟣
+  const cell = new THREE.Group();
+
+  const body = new THREE.Mesh(
+    new THREE.SphereGeometry(0.6, 24, 24),
+    new THREE.MeshPhongMaterial({
+      color: 0xffaadd,
+      shininess: 100,
+      emissive: 0xff88bb,
+      emissiveIntensity: 0.6
+    })
+  );
+  body.scale.set(1.5, 0.6, 1.0);
+  cell.add(body);
+
+  return cell;
+};
+
+const createCell42 = () => { // 호산구 - 오렌지 가시 공 🟠
+  const cell = new THREE.Group();
+
+  // 중심 공
+  const body = new THREE.Mesh(
+    new THREE.SphereGeometry(0.8, 24, 24),
+    new THREE.MeshPhongMaterial({
+      color: 0xff9944,
+      shininess: 100,
+      emissive: 0xff7722,
+      emissiveIntensity: 0.6
+    })
+  );
+  cell.add(body);
+
+  // 10개의 작은 가시
+  for (let i = 0; i < 10; i++) {
+    const theta = Math.random() * Math.PI * 2;
+    const phi = Math.random() * Math.PI;
+
+    const spike = new THREE.Mesh(
+      new THREE.ConeGeometry(0.15, 0.5, 8),
+      new THREE.MeshPhongMaterial({
+        color: 0xffbb66,
+        shininess: 100,
+        emissive: 0xff9944,
+        emissiveIntensity: 0.5
+      })
+    );
+
+    const x = Math.sin(phi) * Math.cos(theta);
+    const y = Math.sin(phi) * Math.sin(theta);
+    const z = Math.cos(phi);
+
+    spike.position.set(x * 1.05, y * 1.05, z * 1.05);
+
+    const up = new THREE.Vector3(0, 1, 0);
+    const target = new THREE.Vector3(x, y, z);
+    const quaternion = new THREE.Quaternion();
+    quaternion.setFromUnitVectors(up, target);
+    spike.setRotationFromQuaternion(quaternion);
+
+    cell.add(spike);
+  }
+
+  return cell;
+};
+
+const createCell43 = () => { // 호염기구 - 딥퍼플 과립 공 🟣
+  const cell = new THREE.Group();
+
+  // 중심 공
+  const body = new THREE.Mesh(
+    new THREE.SphereGeometry(0.9, 24, 24),
+    new THREE.MeshPhongMaterial({
+      color: 0x6644aa,
+      shininess: 100,
+      emissive: 0x442288,
+      emissiveIntensity: 0.6
+    })
+  );
+  cell.add(body);
+
+  // 15개의 작은 과립
+  for (let i = 0; i < 15; i++) {
+    const theta = Math.random() * Math.PI * 2;
+    const phi = Math.random() * Math.PI;
+
+    const granule = new THREE.Mesh(
+      new THREE.SphereGeometry(0.12, 12, 12),
+      new THREE.MeshPhongMaterial({
+        color: 0x8866cc,
+        shininess: 100,
+        emissive: 0x6644aa,
+        emissiveIntensity: 0.5
+      })
+    );
+
+    granule.position.set(
+      Math.sin(phi) * Math.cos(theta) * 1.05,
+      Math.sin(phi) * Math.sin(theta) * 1.05,
+      Math.cos(phi) * 1.05
+    );
+
+    cell.add(granule);
+  }
+
+  return cell;
+};
+
+const createCell44 = () => { // 단핵구 - 그레이 큰 공 ⚫
+  const cell = new THREE.Group();
+
+  const body = new THREE.Mesh(
+    new THREE.SphereGeometry(1.1, 32, 32),
+    new THREE.MeshPhongMaterial({
+      color: 0xaaaaaa,
+      shininess: 100,
+      emissive: 0x888888,
+      emissiveIntensity: 0.5
+    })
+  );
+  cell.add(body);
+
+  return cell;
+};
+
+const createCell45 = () => { // 림프구 - 라벤더 작은 공 🔮
+  const cell = new THREE.Group();
+
+  const body = new THREE.Mesh(
+    new THREE.SphereGeometry(0.7, 28, 28),
+    new THREE.MeshPhongMaterial({
+      color: 0xccaaff,
+      shininess: 100,
+      emissive: 0xaa88dd,
+      emissiveIntensity: 0.6
+    })
+  );
+  cell.add(body);
+
+  return cell;
+};
+
+const createCell46 = () => { // 수지상세포 - 골드 나뭇가지 🌳
+  const cell = new THREE.Group();
+
+  // 중심 공
+  const body = new THREE.Mesh(
+    new THREE.SphereGeometry(0.6, 24, 24),
+    new THREE.MeshPhongMaterial({
+      color: 0xffcc44,
+      shininess: 100,
+      emissive: 0xffaa22,
+      emissiveIntensity: 0.6
+    })
+  );
+  cell.add(body);
+
+  // 8개의 나뭇가지 (랜덤 방향)
+  for (let i = 0; i < 8; i++) {
+    const theta = Math.random() * Math.PI * 2;
+    const phi = Math.random() * Math.PI;
+
+    const branch = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.1, 0.05, 0.9, 10),
+      new THREE.MeshPhongMaterial({
+        color: 0xffdd66,
+        shininess: 100,
+        emissive: 0xffbb44,
+        emissiveIntensity: 0.5
+      })
+    );
+
+    const x = Math.sin(phi) * Math.cos(theta);
+    const y = Math.sin(phi) * Math.sin(theta);
+    const z = Math.cos(phi);
+
+    branch.position.set(x * 1.0, y * 1.0, z * 1.0);
+
+    const up = new THREE.Vector3(0, 1, 0);
+    const target = new THREE.Vector3(x, y, z);
+    const quaternion = new THREE.Quaternion();
+    quaternion.setFromUnitVectors(up, target);
+    branch.setRotationFromQuaternion(quaternion);
+
+    cell.add(branch);
+  }
+
+  return cell;
+};
+
+const createCell47 = () => { // 파골세포 - 다크레드 다핵 공 🔴
+  const cell = new THREE.Group();
+
+  // 큰 메인 공
+  const body = new THREE.Mesh(
+    new THREE.SphereGeometry(1.2, 32, 32),
+    new THREE.MeshPhongMaterial({
+      color: 0xaa2222,
+      shininess: 100,
+      emissive: 0x880000,
+      emissiveIntensity: 0.6
+    })
+  );
+  cell.add(body);
+
+  // 3개의 핵 (내부에 표시)
+  const nuclei = [
+    [0.3, 0.3, 0],
+    [-0.3, -0.3, 0],
+    [0, 0, 0.3]
+  ];
+
+  nuclei.forEach(pos => {
+    const nucleus = new THREE.Mesh(
+      new THREE.SphereGeometry(0.25, 20, 20),
+      new THREE.MeshPhongMaterial({
+        color: 0x660000,
+        shininess: 100,
+        emissive: 0x440000,
+        emissiveIntensity: 0.5
+      })
+    );
+    nucleus.position.set(pos[0], pos[1], pos[2]);
+    cell.add(nucleus);
+  });
+
+  return cell;
+};
+
+const createCell48 = () => { // 조혈모세포 - 민트 공 🟢
+  const cell = new THREE.Group();
+
+  const body = new THREE.Mesh(
+    new THREE.SphereGeometry(0.8, 28, 28),
+    new THREE.MeshPhongMaterial({
+      color: 0x66ffcc,
+      shininess: 100,
+      emissive: 0x44ddaa,
+      emissiveIntensity: 0.6
+    })
+  );
+  cell.add(body);
+
+  return cell;
+};
+
+const createCell49 = () => { // 내피세포 - 핑크 평평한 타원 🟣
+  const cell = new THREE.Group();
+
+  const body = new THREE.Mesh(
+    new THREE.SphereGeometry(1.0, 28, 28),
+    new THREE.MeshPhongMaterial({
+      color: 0xff99cc,
+      shininess: 100,
+      emissive: 0xff77aa,
+      emissiveIntensity: 0.6
+    })
+  );
+  body.scale.set(1.5, 0.3, 1.2);
+  cell.add(body);
+
+  return cell;
+};
+
+const createCell50 = () => { // 상피세포 - 옐로우 큐브 🟨
+  const cell = new THREE.Group();
+
+  const body = new THREE.Mesh(
+    new THREE.BoxGeometry(1.2, 1.2, 1.2),
+    new THREE.MeshPhongMaterial({
+      color: 0xffee44,
+      shininess: 100,
+      emissive: 0xffcc22,
+      emissiveIntensity: 0.6
+    })
+  );
+  cell.add(body);
+
+  return cell;
+};
+
+const createCell51 = () => { // 각질세포 - 베이지 육각형 ⬡
+  const cell = new THREE.Group();
+
+  const body = new THREE.Mesh(
+    new THREE.CylinderGeometry(1.0, 1.0, 0.3, 6),
+    new THREE.MeshPhongMaterial({
+      color: 0xddbb99,
+      shininess: 100,
+      emissive: 0xbb9977,
+      emissiveIntensity: 0.6
+    })
+  );
+  cell.add(body);
+
+  return cell;
+};
+
+const createCell52 = () => { // 멜라닌세포 - 다크브라운 가지 공 🌰
+  const cell = new THREE.Group();
+
+  // 중심 공
+  const body = new THREE.Mesh(
+    new THREE.SphereGeometry(0.7, 24, 24),
+    new THREE.MeshPhongMaterial({
+      color: 0x553322,
+      shininess: 100,
+      emissive: 0x331100,
+      emissiveIntensity: 0.6
+    })
+  );
+  cell.add(body);
+
+  // 5개의 가지
+  for (let i = 0; i < 5; i++) {
+    const angle = (i / 5) * Math.PI * 2;
+
+    const branch = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.12, 0.08, 0.8, 10),
+      new THREE.MeshPhongMaterial({
+        color: 0x664433,
+        shininess: 100,
+        emissive: 0x442211,
+        emissiveIntensity: 0.5
+      })
+    );
+
+    const x = Math.cos(angle);
+    const z = Math.sin(angle);
+
+    branch.position.set(x * 0.8, 0, z * 0.8);
+
+    const up = new THREE.Vector3(0, 1, 0);
+    const target = new THREE.Vector3(x, 0, z);
+    const quaternion = new THREE.Quaternion();
+    quaternion.setFromUnitVectors(up, target);
+    branch.setRotationFromQuaternion(quaternion);
+
+    cell.add(branch);
+  }
+
+  return cell;
+};
+
+const createCell53 = () => { // 랑게르한스세포 - 골드 별 ⭐
+  const cell = new THREE.Group();
+
+  // 중심
+  const center = new THREE.Mesh(
+    new THREE.SphereGeometry(0.6, 24, 24),
+    new THREE.MeshPhongMaterial({
+      color: 0xffcc00,
+      shininess: 100,
+      emissive: 0xffaa00,
+      emissiveIntensity: 0.7
+    })
+  );
+  cell.add(center);
+
+  // 5개 팔 (별 모양)
+  for (let i = 0; i < 5; i++) {
+    const angle = (i / 5) * Math.PI * 2;
+
+    const arm = new THREE.Mesh(
+      new THREE.ConeGeometry(0.2, 0.8, 8),
+      new THREE.MeshPhongMaterial({
+        color: 0xffdd44,
+        shininess: 100,
+        emissive: 0xffbb22,
+        emissiveIntensity: 0.6
+      })
+    );
+
+    const x = Math.cos(angle);
+    const z = Math.sin(angle);
+
+    arm.position.set(x * 0.9, 0, z * 0.9);
+
+    const up = new THREE.Vector3(0, 1, 0);
+    const target = new THREE.Vector3(x, 0, z);
+    const quaternion = new THREE.Quaternion();
+    quaternion.setFromUnitVectors(up, target);
+    arm.setRotationFromQuaternion(quaternion);
+
+    cell.add(arm);
+  }
+
+  return cell;
+};
+
+const createCell54 = () => { // 수상돌기세포 - 퍼플 나뭇가지 🌿
+  const cell = new THREE.Group();
+
+  // 중심 공
+  const body = new THREE.Mesh(
+    new THREE.SphereGeometry(0.6, 24, 24),
+    new THREE.MeshPhongMaterial({
+      color: 0x9955ff,
+      shininess: 100,
+      emissive: 0x7733dd,
+      emissiveIntensity: 0.6
+    })
+  );
+  cell.add(body);
+
+  // 6개의 수상돌기
+  const directions = [
+    [1, 0, 0], [-1, 0, 0],
+    [0, 1, 0], [0, -1, 0],
+    [0, 0, 1], [0, 0, -1]
+  ];
+
+  directions.forEach(dir => {
+    const dendrite = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.1, 0.05, 0.9, 10),
+      new THREE.MeshPhongMaterial({
+        color: 0xbb77ff,
+        shininess: 100,
+        emissive: 0x9955dd,
+        emissiveIntensity: 0.5
+      })
+    );
+
+    const dendriteLength = 0.9;
+    const sphereRadius = 0.6;
+    const dendriteCenter = sphereRadius + dendriteLength / 2;
+
+    dendrite.position.set(
+      dir[0] * dendriteCenter,
+      dir[1] * dendriteCenter,
+      dir[2] * dendriteCenter
+    );
+
+    const up = new THREE.Vector3(0, 1, 0);
+    const target = new THREE.Vector3(dir[0], dir[1], dir[2]);
+    const quaternion = new THREE.Quaternion();
+    quaternion.setFromUnitVectors(up, target);
+    dendrite.setRotationFromQuaternion(quaternion);
+
+    cell.add(dendrite);
+  });
+
+  return cell;
+};
+
+const createCell55 = () => { // 정자 - 화이트 긴 꼬리 🔬
+  const cell = new THREE.Group();
+
+  // 머리 (작은 타원)
+  const head = new THREE.Mesh(
+    new THREE.SphereGeometry(0.4, 20, 20),
+    new THREE.MeshPhongMaterial({
+      color: 0xffffff,
+      shininess: 100,
+      emissive: 0xeeeeee,
+      emissiveIntensity: 0.5
+    })
+  );
+  head.scale.set(1, 1.5, 1);
+  head.position.y = 1.0;
+  cell.add(head);
+
+  // 꼬리 (긴 실린더)
+  const tail = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.08, 0.05, 2.0, 12),
+    new THREE.MeshPhongMaterial({
+      color: 0xdddddd,
+      shininess: 100,
+      emissive: 0xcccccc,
+      emissiveIntensity: 0.4
+    })
+  );
+  tail.position.y = -0.2;
+  cell.add(tail);
+
+  return cell;
+};
+
+const createCell56 = () => { // 난자 - 핑크 큰 공 🥚
+  const cell = new THREE.Group();
+
+  const body = new THREE.Mesh(
+    new THREE.SphereGeometry(1.5, 32, 32),
+    new THREE.MeshPhongMaterial({
+      color: 0xffccdd,
+      shininess: 100,
+      emissive: 0xffaacc,
+      emissiveIntensity: 0.6
+    })
+  );
+  cell.add(body);
+
+  return cell;
+};
+
+const createCell57 = () => { // 세르톨리세포 - 베이지 기둥 🏛️
+  const cell = new THREE.Group();
+
+  const body = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.6, 0.6, 2.0, 24),
+    new THREE.MeshPhongMaterial({
+      color: 0xccaa88,
+      shininess: 100,
+      emissive: 0xaa8866,
+      emissiveIntensity: 0.6
+    })
+  );
+  cell.add(body);
+
+  return cell;
+};
+
+const createCell58 = () => { // 라이디히세포 - 골드 다각형 💎
+  const cell = new THREE.Group();
+
+  const body = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.8, 0.8, 1.0, 8),
+    new THREE.MeshPhongMaterial({
+      color: 0xffbb44,
+      shininess: 100,
+      emissive: 0xff9922,
+      emissiveIntensity: 0.6
+    })
+  );
+  cell.add(body);
+
+  return cell;
+};
+
+const createCell59 = () => { // 상피각화세포 - 라이트브라운 판 📋
+  const cell = new THREE.Group();
+
+  const body = new THREE.Mesh(
+    new THREE.BoxGeometry(1.5, 0.2, 1.2),
+    new THREE.MeshPhongMaterial({
+      color: 0xddaa77,
+      shininess: 100,
+      emissive: 0xbb8855,
+      emissiveIntensity: 0.6
+    })
+  );
+  cell.add(body);
+
+  return cell;
+};
+
+const createCell60 = () => { // 배아줄기세포 - 브라이트그린 작은 공 💚
+  const cell = new THREE.Group();
+
+  const body = new THREE.Mesh(
+    new THREE.SphereGeometry(0.7, 28, 28),
+    new THREE.MeshPhongMaterial({
+      color: 0x44ff88,
+      shininess: 100,
+      emissive: 0x22dd66,
+      emissiveIntensity: 0.7
+    })
+  );
+  cell.add(body);
+
+  return cell;
+};
+
+const createCell61 = () => { // 신경능선세포 - 오렌지 타원 🟠
+  const cell = new THREE.Group();
+
+  const body = new THREE.Mesh(
+    new THREE.SphereGeometry(0.8, 28, 28),
+    new THREE.MeshPhongMaterial({
+      color: 0xff8844,
+      shininess: 100,
+      emissive: 0xff6622,
+      emissiveIntensity: 0.6
+    })
+  );
+  body.scale.set(1.3, 0.8, 1.0);
+  cell.add(body);
+
+  return cell;
+};
+
+const createCell62 = () => { // 근위세뇨관세포 - 청록 실린더 💙
+  const cell = new THREE.Group();
+
+  const body = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.6, 0.6, 1.5, 24),
+    new THREE.MeshPhongMaterial({
+      color: 0x44ccdd,
+      shininess: 100,
+      emissive: 0x22aabb,
+      emissiveIntensity: 0.6
+    })
+  );
+  cell.add(body);
+
+  return cell;
+};
+
+const createCell63 = () => { // 족세포 - 그린 발 모양 돌기 👣
+  const cell = new THREE.Group();
+
+  // 중심 공
+  const body = new THREE.Mesh(
+    new THREE.SphereGeometry(0.7, 24, 24),
+    new THREE.MeshPhongMaterial({
+      color: 0x66dd88,
+      shininess: 100,
+      emissive: 0x44bb66,
+      emissiveIntensity: 0.6
+    })
+  );
+  cell.add(body);
+
+  // 4개의 발 모양 돌기
+  const footDirections = [
+    [1, -0.5, 0],
+    [-1, -0.5, 0],
+    [0, -0.5, 1],
+    [0, -0.5, -1]
+  ];
+
+  footDirections.forEach(dir => {
+    const foot = new THREE.Mesh(
+      new THREE.ConeGeometry(0.25, 0.7, 12),
+      new THREE.MeshPhongMaterial({
+        color: 0x88ffaa,
+        shininess: 100,
+        emissive: 0x66dd88,
+        emissiveIntensity: 0.5
+      })
+    );
+
+    const length = Math.sqrt(dir[0]*dir[0] + dir[1]*dir[1] + dir[2]*dir[2]);
+    const normalized = [dir[0]/length, dir[1]/length, dir[2]/length];
+
+    foot.position.set(
+      normalized[0] * 1.0,
+      normalized[1] * 1.0,
+      normalized[2] * 1.0
+    );
+
+    const up = new THREE.Vector3(0, 1, 0);
+    const target = new THREE.Vector3(normalized[0], normalized[1], normalized[2]);
+    const quaternion = new THREE.Quaternion();
+    quaternion.setFromUnitVectors(up, target);
+    foot.setRotationFromQuaternion(quaternion);
+
+    cell.add(foot);
+  });
+
+  return cell;
+};
+
+const createCell64 = () => { // 사구체세포 - 청록 작은 클러스터 🔷
+  const cell = new THREE.Group();
+
+  // 중심 공
+  const center = new THREE.Mesh(
+    new THREE.SphereGeometry(0.5, 24, 24),
+    new THREE.MeshPhongMaterial({
+      color: 0x44bbdd,
+      shininess: 100,
+      emissive: 0x2299bb,
+      emissiveIntensity: 0.6
+    })
+  );
+  cell.add(center);
+
+  // 6개의 작은 공 (클러스터)
+  const directions = [
+    [1, 0, 0], [-1, 0, 0],
+    [0, 1, 0], [0, -1, 0],
+    [0, 0, 1], [0, 0, -1]
+  ];
+
+  directions.forEach(dir => {
+    const small = new THREE.Mesh(
+      new THREE.SphereGeometry(0.25, 20, 20),
+      new THREE.MeshPhongMaterial({
+        color: 0x66ccee,
+        shininess: 100,
+        emissive: 0x44aacc,
+        emissiveIntensity: 0.5
+      })
+    );
+    small.position.set(dir[0] * 0.7, dir[1] * 0.7, dir[2] * 0.7);
+    cell.add(small);
+  });
+
+  return cell;
+};
